@@ -14,7 +14,7 @@
 
 ## 角色与窗口
 
-在 DSH「设置 → 鲸屿设置」中切换角色、导入本机内嵌 GLB（最大 64 MiB）、调大小、帧率和阴影。默认直接加载大肥鱼。点 ↗ 尝试分离视图，需宿主支持文档画中画或弹窗。关闭原插件会一起关闭分离视图。
+在 DSH「设置 → 鲸屿设置」中切换角色、导入本机内嵌 GLB（最大 64 MiB）、调大小、帧率和阴影。默认直接加载大肥鱼。点 ↗ 尝试分离视图。桌面端优先使用视频画中画，只镜像三维画布，镜头仍由原面板控制。可用模式取决于宿主支持。关闭原插件会一起关闭分离视图。
 
 默认角色：溟月原型上善无形，女仆鲸鱼娘设计 ZipZipPipe，三维演绎与穿搭 PekolandBBQ，动作参考 merzlin 的桌宠。运行时调整大小、朝向并适配动作。角色资产采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)，限非商业、署名、相同方式共享。[模型上游](https://github.com/PekolandBBQ/Deepseek-Dafeiyu-Chibi-3D-Model)及随包 MODEL-CREDITS.md 载明完整来源及限制。
 

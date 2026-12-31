@@ -38,11 +38,11 @@ export function Settings({t}){
 }
 
 // Only the WebGL viewport leaves the app. Session data and UI stay in the original panel.
-export async function openView(regular,t,dock){
-  const child=!regular&&window.documentPictureInPicture?.requestWindow
+export async function openView(mode,t,dock){
+  const child=mode==='document'
     ?await window.documentPictureInPicture.requestWindow({width:580,height:490})
     :window.open('about:blank','_blank','popup,width=580,height=490,resizable=yes')
-  if(!child||child.closed)throw Error('popup')
+  if(!child||child.closed)throw new DOMException('No child window','NotAllowedError')
   try{
     const d=child.document;d.title=t('name');d.body.style.cssText='margin:0;overflow:hidden;background:#223254;color:white'
     const canvas=d.createElement('canvas');canvas.style.cssText='display:block;width:100vw;height:100vh;background:radial-gradient(ellipse,#516695,#122043);touch-action:none'

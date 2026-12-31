@@ -14,7 +14,18 @@ function dispose(group){
 }
 export function stage(canvas,ref,select,onError,onModel=()=>{}){
   const view=canvas.ownerDocument.defaultView
-  const schedule=fn=>view.requestAnimationFrame(fn)
+  let backgroundTimer
+  function schedule(fn){
+    if(view.document.hidden&&ref.current.mirroring){
+      backgroundTimer=view.setTimeout(()=>fn(view.performance.now()),70)
+      return 0
+    }
+    return view.requestAnimationFrame(fn)
+  }
+  function reschedule(){
+    view.cancelAnimationFrame(frame);view.clearTimeout(backgroundTimer)
+    frame=schedule(safeTick)
+  }
   const slot=characterSlot(()=>{
     const a=maid()
     return {...a,dispose(){a.root.removeFromParent();dispose(a.root)}}
@@ -85,7 +96,7 @@ export function stage(canvas,ref,select,onError,onModel=()=>{}){
       a.root.position.set([-1.45,1.6,2.84,-1.28][i],.07,[-1.2,-1.18,1.27,2.34][i]);a.root.rotation.y=[2.35,-2.55,.1,1.3][i];a.update(t+i,'read',false)})
   }
   function tick(ms){
-    if(view.document.hidden||ms-last<1000/ref.current.fps-1){frame=schedule(safeTick);return}
+    if((view.document.hidden&&!ref.current.mirroring)||ms-last<1000/ref.current.fps-1){frame=schedule(safeTick);return}
     const dt=Math.min(.07,(ms-last)/1000);last=ms;elapsed+=dt
     const s=ref.current,tag=s.mode+':'+s.id+(s.mode==='room'?'':JSON.stringify(s.mode==='town'?s.sessions:s.files))
     if(tag!==version){version=tag;build(s)}
@@ -114,7 +125,8 @@ export function stage(canvas,ref,select,onError,onModel=()=>{}){
     select('')
   }
   canvas.addEventListener('pointerdown',down);canvas.addEventListener('pointerup',up)
-  function close(){slot.clear();view.cancelAnimationFrame(frame);observer.disconnect();canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointerup',up);controls.dispose();dispose(scene);render.dispose()}
-  try{tick(performance.now()+33)}catch(e){close();throw e}
-  return {reset,focus(){if(!actor)return false;follow=true;camera.zoom=3.15;camera.updateProjectionMatrix();return true},close}
+  view.document.addEventListener('visibilitychange',reschedule)
+  function close(){slot.clear();view.document.removeEventListener('visibilitychange',reschedule);view.clearTimeout(backgroundTimer);view.cancelAnimationFrame(frame);observer.disconnect();canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointerup',up);controls.dispose();dispose(scene);render.dispose()}
+  try{tick(view.performance.now()+33)}catch(e){close();throw e}
+  return {reset,reschedule,focus(){if(!actor)return false;follow=true;camera.zoom=3.15;camera.updateProjectionMatrix();return true},close}
 }
