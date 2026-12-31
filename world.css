@@ -1,0 +1,46 @@
+.whale-trigger,.whale-world button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;padding:5px 8px;white-space:nowrap}
+.whale-trigger{padding:3px;vertical-align:middle}
+.whale-trigger:hover,.whale-world button:enabled:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.whale-world{position:fixed;z-index:1050;right:22px;top:72px;width:min(510px,98vw);height:min(567px,85dvh);display:flex;flex-direction:column;border-radius:20px;overflow:hidden;font:13px/1.5 system-ui,sans-serif;color:var(--dsw-alias-text-primary,CanvasText);background:var(--dsw-alias-bg-primary,Canvas);box-shadow:0 16px 60px #07143738,0 2px 7px #0714371f;border:1px solid color-mix(in srgb,currentColor 12%,transparent);pointer-events:auto;isolation:isolate;user-select:none}
+.whale-world.big{width:min(1040px,98vw);height:min(900px,94dvh)}
+.whale-world header,.whale-world footer>div,.whale-world nav,.whale-world .ww-tools{display:flex;align-items:center;gap:5px}
+.whale-world header{padding:6px 10px 6px 16px;cursor:move;touch-action:none}
+.whale-world header button,.whale-world .ww-x{font-size:20px;line-height:1;width:30px;height:30px}
+.whale-world .ww-title{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.63;margin:0 7px;font-size:12px}
+.whale-world .ww-view{position:relative;min-height:0;flex:1;background:radial-gradient(ellipse at 50% 74%,#6176a1,#293761 70%,#182542);color:white;overflow:hidden}
+.whale-world.mind .ww-view{background:radial-gradient(ellipse,#243263,#090e26)}
+.whale-world.town .ww-view{background:linear-gradient(#689dcc,#a4e0ed 68%,#64baca)}
+.whale-world canvas{display:block;width:100%;height:100%;cursor:grab;outline:0}
+.whale-world canvas:active{cursor:grabbing}
+.whale-world nav,.whale-world .ww-tools,.whale-world aside,.whale-world small{position:absolute;top:12px;left:12px;padding:3px;border:1px solid #ffffff25;background:#0b1c3ba8;backdrop-filter:blur(12px);border-radius:12px;color:#f9fbff;font-size:12px;gap:1px}
+.whale-world .ww-tools{left:auto;right:12px}
+.whale-world button[aria-pressed=true]{background:#619dfa29;color:#4287ed}
+.whale-world nav button[aria-pressed=true]{background:#c5f7ff;color:#152e51;font-weight:650}
+.whale-world small{top:auto;bottom:8px;left:50%;transform:translateX(-50%);white-space:nowrap;max-width:95%;overflow:hidden;text-overflow:ellipsis;font-size:11px;padding:3px 12px;pointer-events:none}
+.whale-world aside{top:auto;bottom:10px;left:10px;width:min(300px,90%);box-sizing:border-box;max-height:70%;overflow:auto;padding:14px;background:#0c1935ec;user-select:text;overflow-wrap:anywhere}
+.whale-world .ww-x{float:right;margin:-6px -5px 0 4px}
+.whale-world .ww-row{display:flex;width:100%;justify-content:space-between;gap:10px;text-align:left;white-space:normal;margin-top:5px;padding:5px;cursor:default;opacity:1}
+.whale-world .ww-row:enabled{cursor:pointer}
+.whale-world em{font-style:normal;color:#9eeee9;white-space:nowrap}
+.whale-world footer{padding:9px 12px 10px}
+.whale-world footer>div{flex-wrap:wrap;font-size:12px;gap:2px}
+.whale-world footer>div:first-child{margin:0 4px 6px;gap:6px}
+.whale-world footer b{border-radius:8px;padding:3px 7px;background:#16ba9520;color:#129c82;font-size:11px}
+.whale-world footer b[data-kind=error]{color:#ea635c;background:#ef646425}
+.whale-world .ww-outside{position:absolute;inset:24% 4%;white-space:normal;line-height:2}
+.whale-world.ww-compact{height:auto;width:min(395px,98vw);max-height:96dvh;overflow:auto;bottom:auto}
+.whale-world.ww-compact .ww-view{flex:none;height:60px}
+.whale-world.ww-compact small{display:none}
+.ww-loading{position:absolute;inset:0;display:flex;gap:10px;align-items:center;justify-content:center;flex-direction:column;background:#162543b8;backdrop-filter:blur(5px);font-size:13px}
+.whale-world nav,.whale-world .ww-tools{z-index:1}.whale-world aside{z-index:2}.ww-tools button:disabled{opacity:.5;cursor:default}
+.ww-loading progress{width:112px;height:5px;accent-color:#8deaff}.ww-loading button{pointer-events:auto;background:#ffffff20}
+.ww-settings{color:inherit;font:inherit;padding:8px 4px 24px;line-height:1.55;--ww-line:color-mix(in srgb,currentColor 13%,transparent)}
+.ww-settings h3{font-size:1.07em;font-weight:600;margin:20px 0 4px}.ww-settings h3:first-child{margin-top:0}
+.ww-settings p{margin:6px 0 12px;opacity:.72;font-size:.93em}
+.ww-settings label,.ww-settings .ww-actions{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:6px 0;gap:10px}
+.ww-settings label{border-bottom:1px solid var(--ww-line)}
+.ww-settings .ww-actions{justify-content:flex-start;flex-wrap:wrap}
+.ww-settings button,.ww-settings select{border:1px solid var(--ww-line);background:color-mix(in srgb,currentColor 4%,transparent);color:inherit;border-radius:8px;padding:6px 10px;max-width:65%;font:inherit;cursor:pointer}
+.ww-settings option{color:CanvasText;background:Canvas}.ww-settings button:hover{background:var(--ww-line)}
+.ww-settings input{max-width:48%;accent-color:var(--dsw-alias-brand-primary,Highlight)}.ww-settings summary{cursor:pointer;margin-top:20px}.ww-settings a{color:inherit;text-decoration:underline}
+@media(max-width:440px){.whale-world button{padding:4px 5px}.whale-world footer{padding:8px 5px}.whale-world .ww-tools{right:4px}.whale-world nav{left:4px}}
